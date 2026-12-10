@@ -198,7 +198,6 @@ class LinkedList:
             # For last item, after and temp = None
         return True
 
-    # LeetCode 876: Find Middle Node
     def find_middle_node(self):
         if self.head is None:
             return None
@@ -225,23 +224,63 @@ class LinkedList:
             fast = fast.next.next
         return slow
     
-    # LeetCode 141: Has Loop / Has Cycle
-    def has_loop(self):
-        # Both pointers start at the head.
-        slow = self.head
-        fast = self.head
-        # Keep going while fast can take two more steps.
-        # If fast runs out of list, there's no loop.
-        while fast is not None and fast.next is not None:
-            slow = slow.next          # one step
-            fast = fast.next.next     # two steps
-            # Compare after moving. Both started on head,
-            # so comparing first would always say True.
-            if slow == fast:
-                return True           # fast caught slow inside a loop
-        # fast reached the end, so the list has no loop.
-        return False
+    # Similar to: LeetCode 83: Remove Duplicates from Sorted List
+    # Time: O(n^2) since there is a nested loop, there is a better O(n) solution with sets
+    def remove_duplicates(self):
+        if self.head is None:
+            return self
+            
+        current = self.head
+        runner = self.head
         
+        while current is not None:
+            # Start runner at the current node
+            runner = current
+            # Check all nodes after current
+            while runner.next is not None:
+                # Check whether the next node is a duplicate
+                if runner.next.value == current.value:
+                    # Remove the duplicate by skipping it
+                    runner.next = runner.next.next
+                    # Update the length
+                    self.length -= 1
+                # If there isn't a duplicate, move the runner forward
+                else:
+                    runner = runner.next
+            # Move current over to the next node
+            current = current.next
+        return self
+
+# Similar to Leetcode 19: LeetCode 19: Find Kth Node from End
+# Time: O(n) since fast and slow walk the whole list once
+# Space: O(1): only things created are just the pointers
+def find_kth_from_end(ll, k):
+    # Edge case: empty list
+    if ll.head is None:
+        return None
+    
+    # Both pointers start at the head.
+    slow = ll.head
+    fast = ll.head
+    # Move the fast over k times to keep a distance between fast and slow of k
+    for i in range(k):
+        # Edge case: k is bigger than the list, so fast runs off the end
+        if fast is None:
+            return None
+        fast = fast.next
+          
+    # Move both together. The gap stays k, so when fast
+    # runs off the end, slow is k nodes from the end.
+    # (With k = 0 there's no gap, so slow ends up as None.)
+    # Let the fast go one step past the last node  
+    while fast is not None:
+        slow = slow.next
+        fast = fast.next
+
+    return slow
+    # Another solution: walk the list once to count the notes
+    # Then walk again from head, taking n - k steps
+
 my_linked_list = LinkedList("A")
 my_linked_list.append("B")
 my_linked_list.append("C")

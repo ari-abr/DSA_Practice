@@ -1,0 +1,167 @@
+# Definition for singly-linked list.
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+# LeetCode 206: Reverse Linked List
+# Time: O(n) since fast and slow walk the whole list once
+# Space: O(1): only things created are just the pointers
+def reverseList(self, head: ListNode | None) -> ListNode | None:
+        if head is None or head.next is None:
+            return head
+
+        # Switch head and tail
+        temp = head
+        tail = head
+
+        while tail.next is not None:
+            tail = tail.next
+
+        head = tail
+        tail = temp
+
+        # Add pointers: before, temp, and after
+        before = None
+        after = temp.next
+
+        while temp is not None:
+            after = temp.next
+            temp.next = before
+            before = temp
+            temp = after
+        
+        return head
+
+# LeetCode 206: Reverse Linked List
+def reverseList_v2(self, head): 
+    # Initialize pointers
+    before = None       # Previous node (will become the new next node)
+    temp = head         # Current node we're working on
+    
+    # Iterate through every node until we reach the end
+    # Remember: 1. Save the next node (after).
+    # 2. Reverse the current node's pointer (temp.next = before).
+    # 3. Move the previous pointer forward (before = temp).
+    # 4. Advance to the next node (temp = after).
+    while temp is not None:
+        # 1. Save the next node so we don't lose access to the remaining list
+        after = temp.next
+        # 2. Reverse the current node's pointer to point backwards
+        temp.next = before
+        # 3. Move 'before' forward to the current node
+        # The reversed portion of the list now includes this node
+        before = temp
+        # 4. Move 'temp' forward to the next unprocessed node
+        temp = after
+
+    # Return the new head (the last node of the original list)
+    return before
+    
+
+# LeetCode 876: Find Middle Node - Better solution
+def find_middle_node(self):
+    if self.head is None:
+        return None
+    # Set up 2 pointers: slow and fast
+    slow = self.head
+    fast = self.head
+    # Keep moving the pointers over, with fast going twice as fast until it reaches None
+    while fast.next is not None:
+        slow = slow.next
+        if fast.next is not None:
+            fast = fast.next
+        if fast.next is not None:
+            fast = fast.next
+    # Since that fast pointer is going twice as fast, when it's at the end, slow will be in the middle
+    # So therefore, flow = middle node, return it
+    return slow
+    
+# LeetCode 876: Find Middle Node - Better solution
+def find_middle_node(self, head):
+    slow = self.head
+    fast = self.head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+    return slow
+    
+# LeetCode 141: Has Loop / Has Cycle
+def has_loop(self, head):
+    # Both pointers start at the head.
+    slow = head
+    fast = head
+    # Keep going while fast can take two more steps.
+    # If fast runs out of list, there's no loop.
+    while fast is not None and fast.next is not None:
+        slow = slow.next          # one step
+        fast = fast.next.next     # two steps
+        # Compare after moving. Both started on head,
+        # so comparing first would always say True.
+        if slow == fast:
+            return True           # fast caught slow inside a loop
+    # fast reached the end, so the list has no loop.
+    return False
+    
+# LeetCode 19: Find Kth Node from End
+# Time: O(n) since fast and slow walk the whole list once
+# Space: O(1): only things created are just the pointers
+def removeNthFromEnd(self, head, n):
+    if head is None or head.next is None:
+        return None
+
+    fast = head
+    slow = head
+    pre_slow = head
+
+    # Find the length of the linked list
+    length = 0
+    while fast is not None:
+        fast = fast.next
+        length += 1
+
+    # Special case: removing the head
+    if n == length:
+        return head.next
+
+    # Find the Nth node from the end
+    for i in range(length - n):
+        slow = slow.next
+
+    # Find the node before the Nth node
+    for i in range(length - n - 1):
+        pre_slow = pre_slow.next
+
+    # Remove the Nth node
+    pre_slow.next = slow.next
+
+    return head
+
+# LeetCode: Remove Duplicates from Sorted List
+# Time: O(n^2) since there is a nested loop, there is a better O(n) solution with sets
+def deleteDuplicates(self, head):
+    if head is None or head.next is None:
+        return head
+    
+    # Set up runners
+    current = head
+    runner = head
+
+    # Go through each node of the list
+    while current is not None:
+        runner = current
+        # Start at the current node, go through the remaining nodes in that list
+
+        while runner is not None and runner.next is not None:
+            # Check the next value to see if we found a duplicate
+            if runner.next.val == current.val:
+                # If there is a duplicate, skip over that duplicate, deleting it
+                runner.next = runner.next.next
+            # If we haven't found a duplicate, keep going through the list
+            else:
+                runner = runner.next
+        # Move current over
+        current = current.next
+
+    return head
+
