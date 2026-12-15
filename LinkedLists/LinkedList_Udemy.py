@@ -250,6 +250,133 @@ class LinkedList:
             # Move current over to the next node
             current = current.next
         return self
+    
+    # Similar to LeetCode 1290: Binary to Decimal
+    # Time: O(n^2)
+    def binary_to_decimal(self):
+        current = self.head
+        num = 0
+        
+        while current is not None:
+            # building a base-2 number, so I double what I have and add the next digit
+            num = num * 2 + current.value
+            current = current.next
+                
+        return num
+    
+    # Similar to LeetCode 86: Partition List
+    def partition_list(self, x):
+        dummy_lower = Node(0)
+        prev_lower = dummy_lower
+        
+        dummy_upper = Node(0)
+        prev_upper = dummy_upper
+        
+        temp = self.head
+        
+        while temp:
+            if temp.value < x:
+                prev_lower.next = temp
+                prev_lower = temp
+            if temp.value >= x:
+                prev_upper.next = temp
+                prev_upper = temp
+            temp = temp.next
+        
+        prev_lower.next = dummy_upper.next
+        prev_upper.next = None
+        self.head = dummy_lower.next
+        
+    # Similar to LeetCode 2: Add Two Numbers
+    def add_two_numbers(self, other):
+        # Create a LinkedList with a dummy head.
+        result = LinkedList(0)
+    
+        # temp must point to the actual dummy Node, not the LinkedList object.
+        temp = result.head
+    
+        temp1 = self.head
+        temp2 = other.head
+    
+        carry = 0
+    
+        # Continue while either list has nodes or there is a remaining carry.
+        while temp1 is not None or temp2 is not None or carry == 1:
+            a = 0
+            b = 0
+    
+            # Get the current digit from the first list.
+            if temp1:
+                a = temp1.value
+                temp1 = temp1.next
+    
+            # Get the current digit from the second list.
+            if temp2:
+                b = temp2.value
+                temp2 = temp2.next
+    
+            # Add both digits and the carry.
+            total = a + b + carry
+    
+            # Calculate the new digit and carry.
+            digit = total % 10
+            carry = total // 10
+    
+            # Create and attach the new node.
+            new_node = Node(digit)
+            temp.next = new_node
+            temp = temp.next
+    
+            result.length += 1
+    
+        # Remove the dummy node from the beginning.
+        result.head = result.head.next
+        result.length -= 1
+    
+        # Return the LinkedList object so we can call print_list().
+        return result
+    
+    
+# LeetCode #92: Reverse Linked List II
+# Approach: Iterative Reversal (Node Insertion)
+# Reverse the portion of the linked list between start_index
+# and end_index while keeping the rest of the list unchanged.
+# Time Complexity: O(n), Traverse the list to reach start_index, Reverse the specified section.
+# Space Complexity: O(1)
+# Note: This custom LinkedList implementation uses 0-based indices.
+def reverse_between(self, start_index, end_index):
+    # Create a dummy node before the head.
+    # This simplifies the reversal when start_index is 0.
+    dummy_node = Node(0)
+    dummy_node.next = self.head
+
+    # prev will point to the node immediately BEFORE the section we want to reverse.
+    prev = dummy_node
+
+    # Move prev to the node immediately before start_index.
+    for i in range(start_index):
+        prev = prev.next
+
+    # current points to the FIRST node in the section being reversed, will eventually become the last node of the reversed section.
+    current = prev.next
+
+    # Repeatedly move the node after current to the beginning of the section being reversed.
+    for j in range(end_index - start_index):
+        # Save the node immediately after current - this is the node we want to move.
+        node_to_move = current.next
+
+        # Remove node_to_move from its original position by connecting current to the node after node_to_move.
+        current.next = node_to_move.next
+
+        # Insert node_to_move immediately after prev.
+        node_to_move.next = prev.next
+        prev.next = node_to_move
+
+    # Update the head in case the original first node was moved.
+    self.head = dummy_node.next
+
+    # Return the updated LinkedList.
+    return self
 
 # Similar to Leetcode 19: LeetCode 19: Find Kth Node from End
 # Time: O(n) since fast and slow walk the whole list once

@@ -162,6 +162,246 @@ def deleteDuplicates(self, head):
                 runner = runner.next
         # Move current over
         current = current.next
+        
+    return head
+
+# LeetCode 1290: Binary to Decimal
+# Time: O(n)
+def getDecimalValue(self, head: ListNode | None) -> int:
+    temp = head
+    num = 0
+
+    # Go through the list
+    while temp is not None:
+        # number = old number * 2 (since we are in base 2) + current value (0 or 1)
+        num = num * 2 + temp.val
+        temp = temp.next
+    
+    return num
+
+# similar version but making a list
+def getDecimalValue_v2(self, head):
+    temp = head
+    nums = []
+    
+    # Append all numbers in a linked list to a list
+    while temp is not None:
+        nums.append(temp.val)
+        temp = temp.next
+
+    num = 0
+    num2 = 0
+    # Go through that list in reverse
+    for item in reversed(nums):
+        # If a number is 1, calculate 2 ^ num2 and add it to our number
+        if item == 1:
+            num += pow(2,num2)
+        num2 +=1
+        
+    return num
+
+
+# LeetCode 86: Partition List
+# Approach: Two Linked Lists (Dummy Nodes)
+# This solution partitions a linked list around the value x.
+# All nodes with values < x come first, followed by
+# nodes with values greater than or equal to x.
+# Time Complexity: O(n)
+def partition(self, head: ListNode | None, x: int) -> ListNode | None:
+    # Create a dummy head for the LOWER list (values < x).
+    # prev_lower tracks the last node in this list.
+    dummy_lower = ListNode(0)
+    prev_lower = dummy_lower
+
+    # Create a dummy head for the UPPER list (values >= x).
+    # prev_upper tracks the last node in this list.
+    dummy_upper = ListNode(0)
+    prev_upper = dummy_upper
+
+    # Use temp to traverse the original linked list.
+    temp = head
+
+    while temp:
+        # If the current node's value < x, append it to the LOWER list.
+        if temp.val < x:
+            prev_lower.next = temp
+            # Move prev_lower forward to the newly added node.
+            prev_lower = temp
+
+        # If the current node's value >= x, append it to the UPPER list.
+        if temp.val >= x:
+            prev_upper.next = temp
+            # Move prev_upper forward to the newly added node.
+            prev_upper = temp
+
+        # Move to the next node in the original linked list.
+        temp = temp.next
+
+    # Connect the end of the LOWER list to the beginning
+    # of the UPPER list, combining both partitions.
+    prev_lower.next = dummy_upper.next
+
+    # Terminate the UPPER list with None.
+    # This prevents unwanted leftover connections from the original list.
+    prev_upper.next = None
+
+    # The actual head is the first node after dummy_lower.
+    head = dummy_lower.next
 
     return head
 
+
+# LeetCode #2: Add Two Numbers
+#
+# Approach: Linked List Traversal + Carry
+# Traverse both linked lists simultaneously, adding corresponding digits.
+# Use a carry variable to handle sums greater than or equal to 10.
+# Build a new linked list containing the resulting digits.
+#
+# Time Complexity: O(max(m, n)): traverse both linked lists once, where m and n are their lengths.
+# Space Complexity: O(max(m, n))
+def addTwoNumbers(l1, l2):
+    result = ListNode(0)
+    temp = result # tracks the last node in the result list.
+
+    # Pointers used to traverse the two input linked lists.
+    temp1 = l1
+    temp2 = l2
+
+    carry = 0  # Stores any value carried over from the previous addition
+
+    # Continue while either list has nodes remaining or there is a carry.
+    # The carry condition handles cases like 99 + 1 = 100.
+    while temp1 is not None or temp2 is not None or carry == 1:
+        # Default each digit to 0 in case one list is shorter.
+        a = 0
+        b = 0
+
+        # Get the current digit from the first list, then advance its pointer.
+        if temp1:
+            a = temp1.val
+            temp1 = temp1.next
+
+        if temp2:
+            b = temp2.val
+            temp2 = temp2.next
+
+        # Add the two digits and calculate the digit for this position.
+        # Modulo 10 removes the carry portion of the sum.
+        digit = (a + b) % 10
+
+        # Add the carry from the previous position, if one exists.
+        if carry == 1:
+            digit += 1
+
+        # If the digit reaches 10, wrap it back to 0.
+        if digit == 10:
+            digit = 0
+
+        # Determine whether this addition generates a new carry.
+        # Include the previous carry in the calculation.
+        if (a + b + carry) >= 10:
+            carry = 1
+        else:
+            carry = 0
+
+        # Create a new node containing the calculated digit.
+        new_node = ListNode(digit)
+        # Attach the new node to the end of the result linked list.
+        temp.next = new_node
+        # Advance temp to the newly added node.
+        temp = temp.next
+
+    # Skip the dummy node to get the actual beginning of the result list.
+    result = result.next
+    return result
+
+# LeetCode 2: Add Two Numbers
+def addTwoNumbers_v2(l1, l2):
+        result = ListNode(0)
+        temp1 = l1
+        temp2 = l2
+
+        num1 = []
+        while temp1:
+            num1.append(temp1.val)
+            temp1 = temp1.next
+
+        num2 = []
+        while temp2:
+            num2.append(temp2.val)
+            temp2 = temp2.next
+
+        num1.reverse()
+        num2.reverse()
+
+        num1_joined = int("".join(map(str,num1)))
+        num2_joined = int("".join(map(str,num2)))
+
+        sum = num1_joined + num2_joined
+        sum_list = str(sum)
+        sum_list = list(map(int, sum_list))
+        sum_list.reverse()
+
+        temp = result
+        for item in sum_list:
+            new_node = ListNode(item)
+            temp.next = new_node
+            temp = temp.next
+        
+        result = result.next
+        
+        return result
+    
+
+# LeetCode #92: Reverse Linked List II
+# Approach: Iterative Reversal (Node Insertion)
+# Reverse the portion of the linked list between positions left and right.
+# All nodes outside this section remain in their original positions.
+# Time Complexity: O(n)
+#   - Traverse the list to reach the node before left.
+#   - Reverse the specified section using pointer manipulation.
+# Space Complexity: O(1) - Only a constant number of pointers are used
+# Note: LeetCode uses 1-based indexing for left and right.
+class Solution:
+    def reverseBetween(self, head: ListNode | None, left: int, right: int) -> ListNode | None:
+
+        # Create a dummy node before the original head.
+        # This simplifies handling cases where left = 1.
+        dummy_node = ListNode(0)
+        dummy_node.next = head
+
+        # prev will point to the node immediately BEFORE
+        # the section we want to reverse.
+        prev = dummy_node
+
+        # Move prev to the node immediately before position left.
+        for i in range(left - 1):
+            prev = prev.next
+
+        # current points to the FIRST node in the section being reversed.
+        # It stays in this position throughout the reversal.
+        current = prev.next
+
+        # Repeatedly move the node after current to the beginning
+        # of the section being reversed.
+        for i in range(right - left):
+
+            # Save the node immediately after current.
+            # This is the node we want to move.
+            node_to_move = current.next
+
+            # Remove node_to_move from its original position
+            # by connecting current to the node after node_to_move.
+            current.next = node_to_move.next
+
+            # Insert node_to_move immediately after prev.
+            # This places it at the beginning of the reversed section.
+            node_to_move.next = prev.next
+            prev.next = node_to_move
+
+        # Move past the dummy node to get the actual head.
+        # This is important when the original head has changed.
+        dummy_node = dummy_node.next
+
+        return dummy_node
