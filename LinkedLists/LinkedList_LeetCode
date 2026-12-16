@@ -318,40 +318,40 @@ def addTwoNumbers(l1, l2):
 
 # LeetCode 2: Add Two Numbers
 def addTwoNumbers_v2(l1, l2):
-        result = ListNode(0)
-        temp1 = l1
-        temp2 = l2
+    result = ListNode(0)
+    temp1 = l1
+    temp2 = l2
 
-        num1 = []
-        while temp1:
-            num1.append(temp1.val)
-            temp1 = temp1.next
+    num1 = []
+    while temp1:
+        num1.append(temp1.val)
+        temp1 = temp1.next
 
-        num2 = []
-        while temp2:
-            num2.append(temp2.val)
-            temp2 = temp2.next
+    num2 = []
+    while temp2:
+        num2.append(temp2.val)
+        temp2 = temp2.next
 
-        num1.reverse()
-        num2.reverse()
+    num1.reverse()
+    num2.reverse()
 
-        num1_joined = int("".join(map(str,num1)))
-        num2_joined = int("".join(map(str,num2)))
+    num1_joined = int("".join(map(str,num1)))
+    num2_joined = int("".join(map(str,num2)))
 
-        sum = num1_joined + num2_joined
-        sum_list = str(sum)
-        sum_list = list(map(int, sum_list))
-        sum_list.reverse()
+    sum = num1_joined + num2_joined
+    sum_list = str(sum)
+    sum_list = list(map(int, sum_list))
+    sum_list.reverse()
 
-        temp = result
-        for item in sum_list:
-            new_node = ListNode(item)
-            temp.next = new_node
-            temp = temp.next
-        
-        result = result.next
-        
-        return result
+    temp = result
+    for item in sum_list:
+        new_node = ListNode(item)
+        temp.next = new_node
+        temp = temp.next
+    
+    result = result.next
+    
+    return result
     
 
 # LeetCode #92: Reverse Linked List II
@@ -363,45 +363,81 @@ def addTwoNumbers_v2(l1, l2):
 #   - Reverse the specified section using pointer manipulation.
 # Space Complexity: O(1) - Only a constant number of pointers are used
 # Note: LeetCode uses 1-based indexing for left and right.
-class Solution:
-    def reverseBetween(self, head: ListNode | None, left: int, right: int) -> ListNode | None:
+def reverseBetween(self, head: ListNode | None, left: int, right: int) -> ListNode | None:
 
-        # Create a dummy node before the original head.
-        # This simplifies handling cases where left = 1.
-        dummy_node = ListNode(0)
-        dummy_node.next = head
+    # Create a dummy node before the original head.
+    # This simplifies handling cases where left = 1.
+    dummy_node = ListNode(0)
+    dummy_node.next = head
 
-        # prev will point to the node immediately BEFORE
-        # the section we want to reverse.
-        prev = dummy_node
+    # prev will point to the node immediately BEFORE
+    # the section we want to reverse.
+    prev = dummy_node
 
-        # Move prev to the node immediately before position left.
-        for i in range(left - 1):
-            prev = prev.next
+    # Move prev to the node immediately before position left.
+    for i in range(left - 1):
+        prev = prev.next
 
-        # current points to the FIRST node in the section being reversed.
-        # It stays in this position throughout the reversal.
-        current = prev.next
+    # current points to the FIRST node in the section being reversed.
+    # It stays in this position throughout the reversal.
+    current = prev.next
 
-        # Repeatedly move the node after current to the beginning
-        # of the section being reversed.
-        for i in range(right - left):
+    # Repeatedly move the node after current to the beginning
+    # of the section being reversed.
+    for i in range(right - left):
 
-            # Save the node immediately after current.
-            # This is the node we want to move.
-            node_to_move = current.next
+        # Save the node immediately after current.
+        # This is the node we want to move.
+        node_to_move = current.next
 
-            # Remove node_to_move from its original position
-            # by connecting current to the node after node_to_move.
-            current.next = node_to_move.next
+        # Remove node_to_move from its original position
+        # by connecting current to the node after node_to_move.
+        current.next = node_to_move.next
 
-            # Insert node_to_move immediately after prev.
-            # This places it at the beginning of the reversed section.
-            node_to_move.next = prev.next
-            prev.next = node_to_move
+        # Insert node_to_move immediately after prev.
+        # This places it at the beginning of the reversed section.
+        node_to_move.next = prev.next
+        prev.next = node_to_move
 
-        # Move past the dummy node to get the actual head.
-        # This is important when the original head has changed.
-        dummy_node = dummy_node.next
+    # Move past the dummy node to get the actual head.
+    # This is important when the original head has changed.
+    dummy_node = dummy_node.next
 
-        return dummy_node
+    return dummy_node
+    
+    
+# LeetCode #24: Swap Nodes in Pairs
+#
+# Approach: Iterative Pointer Manipulation + Dummy Node
+# Swap every two adjacent nodes in the linked list without changing their values.
+#
+# Time Complexity: O(n) - Traverse the linked list, processing two nodes at a time.
+# Space Complexity: O(1) - Use only a constant number of pointers and one dummy node.
+def swapPairs(self, head: ListNode | None) -> ListNode | None:
+
+    # Create a dummy node to simplify swapping when the head changes.
+    dummy_node = ListNode(0)
+    dummy_node.next = head
+
+    # prev tracks the node immediately before the pair being swapped.
+    prev = dummy_node
+    temp = dummy_node.next
+
+    # Continue while there are at least two nodes to swap.
+    while temp and temp.next:
+        # Save the second node in the pair.
+        after = temp.next
+        # Connect the first node to the node after the pair.
+        temp.next = after.next
+        # Reverse the connection between the two nodes.
+        after.next = prev.next
+        # Connect the previous section to the swapped pair.
+        prev.next = after
+        # Move to the next pair.
+        prev = temp
+        temp = temp.next
+
+    # Skip the dummy node to get the updated head.
+    dummy_node = dummy_node.next
+
+    return dummy_node
