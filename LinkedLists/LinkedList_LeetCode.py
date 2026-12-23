@@ -441,3 +441,39 @@ def swapPairs(self, head: ListNode | None) -> ListNode | None:
     dummy_node = dummy_node.next
 
     return dummy_node
+
+# Leetcode # 21: Merge Two Sorted Lists
+def mergeTwoLists(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
+    if list1 is None:
+        return list2
+    if list2 is None:
+        return list1
+
+    myPointer = None
+    myPointer_head = None
+
+    while list1 or list2:
+        if myPointer_head == None:
+            if list1.val < list2.val:
+                myPointer = list1
+                list1 = list1.next
+            else:
+                myPointer = list2
+                list2 = list2.next
+            myPointer_head = myPointer
+        if list1 and list2:
+            if list1.val <= list2.val:
+                myPointer.next = list1
+                list1 = list1.next
+            else:
+                myPointer.next = list2
+                list2 = list2.next
+            myPointer = myPointer.next
+        if list1 and list2 is None:
+            myPointer.next = list1
+            break
+        if list2 and list1 is None:
+            myPointer.next = list2
+            break
+
+    return myPointer_head
