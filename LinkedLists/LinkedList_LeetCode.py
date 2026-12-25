@@ -58,32 +58,23 @@ def reverseList_v2(self, head):
     # Return the new head (the last node of the original list)
     return before
     
-
-# LeetCode 876: Find Middle Node - Better solution
-def find_middle_node(self):
-    if self.head is None:
-        return None
-    # Set up 2 pointers: slow and fast
-    slow = self.head
-    fast = self.head
-    # Keep moving the pointers over, with fast going twice as fast until it reaches None
-    while fast.next is not None:
-        slow = slow.next
-        if fast.next is not None:
-            fast = fast.next
-        if fast.next is not None:
-            fast = fast.next
-    # Since that fast pointer is going twice as fast, when it's at the end, slow will be in the middle
-    # So therefore, flow = middle node, return it
-    return slow
+# LeetCode 876: Find Middle Node
+def middleNode(self, head):
+    # If head is None or just 1 node, return it
+    if head is None or head.next is None:
+        return head
     
-# LeetCode 876: Find Middle Node - Better solution
-def find_middle_node(self, head):
-    slow = self.head
-    fast = self.head
+    # Set up two pointers
+    slow = head
+    fast = head
+
+    # Move the "fast" pointer twice as fast as "slow"
+    # When the "fast" pointer is at the end, since slow is going half the speed, it will be in the middle, thus giving us the middle node
     while fast is not None and fast.next is not None:
         slow = slow.next
         fast = fast.next.next
+
+    # Return the middle node
     return slow
     
 # LeetCode 141: Has Loop / Has Cycle
@@ -138,31 +129,25 @@ def removeNthFromEnd(self, head, n):
     return head
 
 # LeetCode: Remove Duplicates from Sorted List
-# Time: O(n^2) since there is a nested loop, there is a better O(n) solution with sets
-def deleteDuplicates(self, head):
+# Time: O(n)
+def deleteDuplicates(self, head: ListNode | None) -> ListNode | None:
+    # If the list contains no or just one node, return head
     if head is None or head.next is None:
         return head
-    
-    # Set up runners
-    current = head
-    runner = head
 
-    # Go through each node of the list
-    while current is not None:
-        runner = current
-        # Start at the current node, go through the remaining nodes in that list
+    temp = head
 
-        while runner is not None and runner.next is not None:
-            # Check the next value to see if we found a duplicate
-            if runner.next.val == current.val:
-                # If there is a duplicate, skip over that duplicate, deleting it
-                runner.next = runner.next.next
-            # If we haven't found a duplicate, keep going through the list
-            else:
-                runner = runner.next
-        # Move current over
-        current = current.next
-        
+    # Go through the list
+    while temp.next is not None:
+        # Check if the next value is a duplicate
+        if temp.val == temp.next.val:
+            # Set .next of the current pointer to the next next one (skipping over next one)
+            to_delete = temp.next
+            temp.next = None
+            temp.next = to_delete.next
+        else:
+            temp = temp.next
+
     return head
 
 # LeetCode 1290: Binary to Decimal
